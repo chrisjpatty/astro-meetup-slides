@@ -1,0 +1,430 @@
+/* Fonts here are system fonts only (macOS names first, generic fallbacks after). */
+
+.slide--ai-chaos {
+  padding: 0;
+  overflow: hidden;
+}
+
+.chaos {
+  position: absolute;
+  inset: 0;
+}
+
+/* Every AI word sits dead center; styles below only change its look. */
+.chaos-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: chaos-pop 160ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+:where(.chaos-word > div) {
+  font-size: 400px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chaos-gif {
+  position: absolute;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.55);
+  transform: rotate(var(--tilt));
+  animation: chaos-gif-in 200ms ease-out both;
+}
+
+@keyframes chaos-pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes chaos-gif-in {
+  from {
+    transform: rotate(var(--tilt)) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* ---- The styles ---- */
+
+.s-meme {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 480px;
+  color: #fff;
+  -webkit-text-stroke: 16px #000;
+  paint-order: stroke fill;
+}
+
+.s-neon {
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-weight: 200;
+  color: #fff0fb;
+  text-shadow: 0 0 10px #fff, 0 0 30px #ff2bd6, 0 0 60px #ff2bd6, 0 0 120px #ff2bd6;
+  animation: s-flicker 1.4s steps(1) infinite;
+}
+
+@keyframes s-flicker {
+  0%, 100% { opacity: 1; }
+  40% { opacity: 0.35; }
+  43% { opacity: 1; }
+  70% { opacity: 0.7; }
+  72% { opacity: 1; }
+}
+
+.s-chrome {
+  font-family: Futura, "Trebuchet MS", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  background: linear-gradient(180deg, #ffffff 0%, #7fb4d8 46%, #1b2a4a 50%, #b9e2ff 54%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 4px #7b2ff7;
+  filter: drop-shadow(0 14px 0 #ff2bd6);
+  transform: skewX(-10deg);
+}
+
+.s-comic {
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+  background: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #007aff, #af52de);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: rotate(-8deg);
+}
+
+.s-zapfino {
+  font-family: Zapfino, "Snell Roundhand", cursive;
+  font-size: 240px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #f5c542;
+  text-shadow: 0 6px 24px rgb(0 0 0 / 0.6);
+}
+
+.s-typewriter {
+  font-family: "American Typewriter", "Courier New", monospace;
+  font-size: 340px;
+  font-weight: 400;
+  color: #2b2b2b;
+  background: #f3ecd8;
+  padding: 40px 110px;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
+  transform: rotate(3deg);
+}
+
+.s-terminal {
+  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-size: 300px;
+  color: #39ff14;
+  background: #050805;
+  border: 6px solid #39ff14;
+  padding: 40px 80px;
+  text-shadow: 0 0 24px #39ff14;
+}
+
+.s-terminal .dim {
+  opacity: 0.45;
+}
+
+.s-terminal .blink {
+  animation: s-blink 0.5s steps(1) infinite;
+}
+
+@keyframes s-blink {
+  50% { opacity: 0; }
+}
+
+.s-extrude {
+  font-family: "Arial Black", "Helvetica Neue", sans-serif;
+  font-weight: 900;
+  color: #ffd23f;
+  text-shadow:
+    2px 2px 0 #e63946, 4px 4px 0 #e63946, 6px 6px 0 #e63946, 8px 8px 0 #e63946,
+    10px 10px 0 #d62839, 12px 12px 0 #d62839, 14px 14px 0 #c1121f, 16px 16px 0 #c1121f,
+    18px 18px 0 #a50e1a, 20px 20px 0 #a50e1a, 22px 22px 0 #8a0b16, 24px 24px 0 #8a0b16,
+    40px 40px 40px rgb(0 0 0 / 0.6);
+}
+
+.s-outline {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 640px;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 6px #22d3ee;
+}
+
+.s-vogue {
+  font-family: Didot, "Bodoni 72", "Times New Roman", serif;
+  font-size: 420px;
+  font-weight: 400;
+  color: #000;
+  background: #fff;
+  padding: 20px 120px;
+}
+
+.s-papyrus {
+  font-family: Papyrus, fantasy;
+  color: #9fd8ff;
+  text-shadow: 0 0 40px #00a2ff;
+}
+
+.s-chalk {
+  font-family: Chalkduster, "Chalkboard SE", fantasy;
+  font-size: 320px;
+  font-weight: 400;
+  color: #f4f4f0;
+  background: #2f4f3a;
+  border: 24px solid #8b5a2b;
+  padding: 40px 120px;
+}
+
+.s-sticky {
+  display: grid;
+  place-items: center;
+  width: 580px;
+  height: 580px;
+  font-family: "Marker Felt", "Chalkboard SE", cursive;
+  font-size: 300px;
+  color: #1d3557;
+  background: #ffeb5c;
+  box-shadow: 10px 24px 36px rgb(0 0 0 / 0.45);
+  transform: rotate(-6deg);
+}
+
+.s-copper {
+  font-family: Copperplate, "Copperplate Gothic Light", serif;
+  font-size: 300px;
+  color: #d4af37;
+  letter-spacing: 0.2em;
+  border: 10px double #d4af37;
+  padding: 40px 60px 40px 120px;
+}
+
+.s-glitch {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: -14px 0 #ff004c, 14px 0 #00f0ff;
+  animation: s-glitch 0.3s steps(1) infinite;
+}
+
+@keyframes s-glitch {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-10px, 6px) skewX(8deg); text-shadow: 14px 0 #ff004c, -14px 0 #00f0ff; }
+  50% { transform: translate(8px, -4px); clip-path: inset(10% 0 30% 0); }
+  75% { transform: translate(-4px, 0) skewX(-6deg); }
+}
+
+.s-rainbow {
+  font-family: "Avenir Next", Avenir, sans-serif;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0, #7b2ff7, #ff0080);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: s-slide 1s linear infinite;
+}
+
+@keyframes s-slide {
+  to { background-position: 200% 0; }
+}
+
+.s-medieval {
+  font-family: Luminari, Herculanum, fantasy;
+  font-size: 360px;
+  font-weight: 400;
+  color: #7a0c0c;
+  background: #e9d8a6;
+  padding: 40px 120px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 80px rgb(120 70 20 / 0.6);
+}
+
+.s-sticker {
+  font-family: "Arial Rounded MT Bold", "Helvetica Rounded", sans-serif;
+  color: #ff4fa3;
+  -webkit-text-stroke: 44px #fff;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.5));
+  transform: rotate(10deg);
+}
+
+.s-stencil {
+  font-family: Stencil, "Stencil Std", Impact, sans-serif;
+  font-weight: 400;
+  color: #4b5320;
+  background: #c2b280;
+  padding: 40px 110px;
+}
+
+.s-wordart {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-weight: 400;
+  background: linear-gradient(180deg, #ffef00, #ff6a00 60%, #d10000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(14px 14px 0 #3a0ca3);
+  transform: perspective(600px) rotateX(25deg) skewX(-12deg) scaleY(1.3);
+}
+
+.s-bubble {
+  font-family: "Chalkboard SE", "Arial Rounded MT Bold", sans-serif;
+  color: #62d2ff;
+  -webkit-text-stroke: 12px #0a4d8c;
+  paint-order: stroke fill;
+  text-shadow: 0 20px 0 #0a4d8c;
+}
+
+.s-ransom {
+  display: flex;
+  gap: 28px;
+  font-size: 360px;
+}
+
+.s-ransom span:nth-child(1) {
+  font-family: Georgia, serif;
+  color: #d00;
+  background: #fff;
+  padding: 0 40px;
+  transform: rotate(-7deg);
+}
+
+.s-ransom span:nth-child(2) {
+  font-family: "Courier New", monospace;
+  color: #ffe600;
+  background: #111;
+  padding: 0 60px;
+  transform: rotate(5deg) translateY(40px);
+}
+
+.s-lcd {
+  padding: 30px;
+  background: #140404;
+  border-radius: 20px;
+}
+
+.s-lcd svg {
+  display: block;
+  transform: skewX(-8deg);
+}
+
+.s-lcd .on {
+  fill: #ff2a2a;
+  filter: drop-shadow(0 0 10px #ff2a2a);
+}
+
+.s-lcd .off {
+  fill: rgb(255 42 42 / 0.08);
+}
+
+.s-newspaper {
+  font-family: "Times New Roman", Times, serif;
+  color: #111;
+  background: #e8e4d8;
+  padding: 0 90px;
+  border-top: 18px double #111;
+  border-bottom: 18px double #111;
+}
+
+.s-barber {
+  font-family: "Arial Black", sans-serif;
+  font-weight: 900;
+  background: repeating-linear-gradient(45deg, #e63946 0 40px, #fff 40px 80px, #1d4ed8 80px 120px, #fff 120px 160px);
+  background-size: 226px 226px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: s-barber 0.6s linear infinite;
+}
+
+@keyframes s-barber {
+  to { background-position: 226px 0; }
+}
+
+.s-stone {
+  font-family: Herculanum, Luminari, fantasy;
+  font-weight: 400;
+  color: #707070;
+  background: #a3a3a3;
+  padding: 30px 120px;
+  text-shadow: -4px -4px 0 rgb(0 0 0 / 0.55), 3px 3px 0 rgb(255 255 255 / 0.35);
+}
+
+.s-draw text {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 380px;
+  font-weight: 900;
+  fill: none;
+  stroke: #a1d1a8;
+  stroke-width: 6;
+  stroke-dasharray: 1800;
+  animation: s-draw 1.4s ease-out both;
+}
+
+@keyframes s-draw {
+  from { stroke-dashoffset: 1800; }
+  to { stroke-dashoffset: 0; }
+}
+
+.s-ink {
+  font-family: "Bradley Hand", "Segoe Script", cursive;
+  font-size: 360px;
+  color: #1a3fa8;
+  background: repeating-linear-gradient(#fdfdf6 0 68px, #9ec5e8 68px 72px);
+  border-left: 8px solid #e88;
+  padding: 20px 140px;
+  transform: rotate(-2deg);
+}
+
+.s-fire {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-weight: 400;
+  color: #fff6d5;
+  animation: s-fire 0.18s ease-in-out infinite alternate;
+}
+
+@keyframes s-fire {
+  from {
+    text-shadow: 0 -10px 20px #ffea00, 0 -20px 40px #ff9d00, 0 -40px 80px #ff3c00, 0 -60px 120px #a30000;
+  }
+  to {
+    text-shadow: 4px -14px 24px #ffea00, -4px -28px 48px #ff9d00, 6px -52px 90px #ff3c00, -6px -80px 140px #a30000;
+  }
+}
+
+.s-pixel svg {
+  display: block;
+  fill: #1a97f8;
+  filter: drop-shadow(16px 16px 0 #0b3d91);
+}
+
+.s-wedding {
+  font-family: "Snell Roundhand", "Apple Chancery", cursive;
+  font-size: 440px;
+  font-weight: 400;
+  color: #e48bb0;
+  text-shadow: 0 4px 30px rgb(255 255 255 / 0.3);
+}
+
+.s-brand {
+  font-family: "Geist Variable", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #1a97f8, #a1d1a8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pre-filled layers appear instantly. */
+.chaos-word.is-static,
+.chaos-gif.is-static {
+  animation: none;
+}

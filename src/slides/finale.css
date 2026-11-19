@@ -1,0 +1,99 @@
+/* ---- Gravity well outro (bento slide) ---- */
+
+.slide--bento::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 480px;
+  height: 480px;
+  margin: -240px 0 0 -240px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fff 0 5%, #cdebd1 9%, rgb(26 151 248 / 0.75) 18%, rgb(26 151 248 / 0.3) 38%, rgb(26 151 248 / 0.08) 65%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The fall itself is animated from finale.ts; only transform and opacity change, so it stays on the GPU. */
+.slide--bento .tile {
+  will-change: transform, opacity;
+}
+
+/* Freeze the tiles' own illustrations so nothing inside them repaints mid-fall. */
+.slide--bento.is-collapsing .tile * {
+  animation-play-state: paused !important;
+}
+
+/* A white sheet fades in over each tile as it nears the well, standing in for a brightness filter. */
+.slide--bento .tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 50%, #fff, #cdebd1 60%, #1a97f8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Flash of light (covers the swap to the thanks slide) ---- */
+
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, #fff 0 18%, rgb(220 240 255 / 0.95) 34%, rgb(161 209 168 / 0.5) 52%, rgb(26 151 248 / 0.2) 66%, transparent 80%);
+}
+
+/* Swaps triggered under the flash skip the usual cross-fade. */
+.deck.is-instant .slide {
+  transition: none;
+}
+
+/* ---- Thanks slide reveal ---- */
+
+.slide--thanks {
+  gap: 56px;
+}
+
+.thanks__rest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.slide--thanks .logo {
+  will-change: transform;
+}
+
+.slide--thanks.is-revealing .logo {
+  animation: thanks-logo 2600ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes thanks-logo {
+  0% { transform: translateY(var(--lift)) scale(1.12); }
+  40% { transform: translateY(var(--lift)) scale(1); }
+  75%, 100% { transform: none; }
+}
+
+.slide--thanks.is-revealing .thanks__rest > * {
+  animation: thanks-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 1700ms;
+}
+
+.slide--thanks.is-revealing .thanks__rest > :nth-child(2) {
+  animation-delay: 1850ms;
+}
+
+.slide--thanks.is-revealing .thanks__rest > :nth-child(3) {
+  animation-delay: 2000ms;
+}
+
+@keyframes thanks-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
