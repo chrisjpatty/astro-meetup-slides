@@ -91,6 +91,31 @@
   animation-delay: 2000ms;
 }
 
+.slide--thanks.is-revealing .thanks__rest > :nth-child(4) {
+  animation-delay: 2150ms;
+}
+
+.thanks__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.socials__mark {
+  width: 40px;
+  height: 40px;
+}
+
+.thanks__url {
+  font: 500 44px "Geist Mono Variable", monospace;
+  background: linear-gradient(90deg, #1a97f8, #a1d1a8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration: none;
+}
+
 @keyframes thanks-rise {
   from {
     opacity: 0;

@@ -1,6 +1,6 @@
 import "./ai-chaos.css";
 
-// Slide 2: "AI" in ~30 styles plus reaction GIFs, piling up in a rolling stack.
+// Slide 3: "Agents" in ~30 styles plus reaction GIFs, piling up in a rolling stack.
 
 const TICK_MS = 75; // ~13 new layers per second
 const MAX_LAYERS = 60; // oldest layers drop off beyond this
@@ -27,11 +27,18 @@ const GIFS: { src: string; w: number; h: number }[] = [
   { src: "/gifs/gambino-mind-blown.gif", w: 480, h: 480 },
 ];
 
-function pixelAI(): string {
-  const A = [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"];
-  const I = ["###", ".#.", ".#.", ".#.", ".#.", ".#.", "###"];
-  const rows = A.map((row, i) => `${row}.${I[i]}`);
-  const cell = 56;
+function pixelWord(): string {
+  // 5×7 pixel glyphs for A G E N T S.
+  const glyphs = [
+    [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+    [".####", "#....", "#....", "#.###", "#...#", "#...#", ".###."],
+    ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+    ["#...#", "##..#", "#.#.#", "#.#.#", "#..##", "#...#", "#...#"],
+    ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+    [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+  ];
+  const rows = glyphs[0].map((_, y) => glyphs.map((g) => g[y]).join("."));
+  const cell = 30;
   const rects = rows.flatMap((row, y) =>
     [...row].flatMap((c, x) =>
       c === "#" ? [`<rect x="${x * cell}" y="${y * cell}" width="${cell}" height="${cell}"/>`] : [],
@@ -40,11 +47,12 @@ function pixelAI(): string {
   return `<svg width="${rows[0].length * cell}" height="${rows.length * cell}">${rects.join("")}</svg>`;
 }
 
-function segmentAI(): string {
-  // Seven-segment digits: A lights a,b,c,e,f,g; I lights e,f.
+function segmentWord(): string {
+  // Seven-segment digits spelling A G E n t S.
   const t = 22;
   const W = 140;
   const H = 240;
+  const GAP = 60;
   const seg: Record<string, [number, number, number, number]> = {
     a: [t, 0, W - 2 * t, t],
     b: [W - t, t, t, H / 2 - 1.5 * t],
@@ -54,6 +62,7 @@ function segmentAI(): string {
     f: [0, t, t, H / 2 - 1.5 * t],
     g: [t, H / 2 - t / 2, W - 2 * t, t],
   };
+  const letters = ["abcefg", "acdef", "adefg", "ceg", "defg", "acdfg"];
   const digit = (lit: string, dx: number) =>
     Object.entries(seg)
       .map(
@@ -61,42 +70,43 @@ function segmentAI(): string {
           `<rect class="${lit.includes(k) ? "on" : "off"}" x="${x + dx}" y="${y}" width="${w}" height="${h}" rx="${t / 2}"/>`,
       )
       .join("");
-  return `<svg viewBox="-20 -20 ${2 * W + 100} ${H + 40}" width="${(2 * W + 100) * 2}">${digit("abcefg", 0)}${digit("ef", W + 60)}</svg>`;
+  const width = letters.length * W + (letters.length - 1) * GAP + 40;
+  return `<svg viewBox="-20 -20 ${width} ${H + 40}" width="${width}">${letters.map((l, i) => digit(l, i * (W + GAP))).join("")}</svg>`;
 }
 
 const STYLES: string[] = [
-  `<div class="s-meme">AI</div>`,
-  `<div class="s-neon">AI</div>`,
-  `<div class="s-chrome">AI</div>`,
-  `<div class="s-comic">AI</div>`,
-  `<div class="s-zapfino">AI</div>`,
-  `<div class="s-typewriter">AI</div>`,
-  `<div class="s-terminal"><span class="dim">$ </span>AI<span class="blink">_</span></div>`,
-  `<div class="s-extrude">AI</div>`,
-  `<div class="s-outline">AI</div>`,
-  `<div class="s-vogue">AI</div>`,
-  `<div class="s-papyrus">AI</div>`,
-  `<div class="s-chalk">AI</div>`,
-  `<div class="s-sticky">AI</div>`,
-  `<div class="s-copper">AI</div>`,
-  `<div class="s-glitch">AI</div>`,
-  `<div class="s-rainbow">AI</div>`,
-  `<div class="s-medieval">AI</div>`,
-  `<div class="s-sticker">AI</div>`,
-  `<div class="s-stencil">AI</div>`,
-  `<div class="s-wordart">AI</div>`,
-  `<div class="s-bubble">AI</div>`,
-  `<div class="s-ransom"><span>A</span><span>I</span></div>`,
-  `<div class="s-lcd">${segmentAI()}</div>`,
-  `<div class="s-newspaper">AI</div>`,
-  `<div class="s-barber">AI</div>`,
-  `<div class="s-stone">AI</div>`,
-  `<div class="s-draw"><svg viewBox="0 0 700 440" width="1050"><text x="350" y="330" text-anchor="middle">AI</text></svg></div>`,
-  `<div class="s-ink">AI</div>`,
-  `<div class="s-fire">AI</div>`,
-  `<div class="s-pixel">${pixelAI()}</div>`,
-  `<div class="s-wedding">AI</div>`,
-  `<div class="s-brand">AI</div>`,
+  `<div class="s-meme">Agents</div>`,
+  `<div class="s-neon">Agents</div>`,
+  `<div class="s-chrome">Agents</div>`,
+  `<div class="s-comic">Agents</div>`,
+  `<div class="s-zapfino">Agents</div>`,
+  `<div class="s-typewriter">Agents</div>`,
+  `<div class="s-terminal"><span class="dim">$ </span>agents<span class="blink">_</span></div>`,
+  `<div class="s-extrude">Agents</div>`,
+  `<div class="s-outline">Agents</div>`,
+  `<div class="s-vogue">Agents</div>`,
+  `<div class="s-papyrus">Agents</div>`,
+  `<div class="s-chalk">Agents</div>`,
+  `<div class="s-sticky">Agents</div>`,
+  `<div class="s-copper">Agents</div>`,
+  `<div class="s-glitch">Agents</div>`,
+  `<div class="s-rainbow">Agents</div>`,
+  `<div class="s-medieval">Agents</div>`,
+  `<div class="s-sticker">Agents</div>`,
+  `<div class="s-stencil">Agents</div>`,
+  `<div class="s-wordart">Agents</div>`,
+  `<div class="s-bubble">Agents</div>`,
+  `<div class="s-ransom"><span>A</span><span>g</span><span>E</span><span>n</span><span>T</span><span>s</span></div>`,
+  `<div class="s-lcd">${segmentWord()}</div>`,
+  `<div class="s-newspaper">Agents</div>`,
+  `<div class="s-barber">Agents</div>`,
+  `<div class="s-stone">Agents</div>`,
+  `<div class="s-draw"><svg viewBox="0 0 1300 420" width="1300"><text x="650" y="310" text-anchor="middle">Agents</text></svg></div>`,
+  `<div class="s-ink">Agents</div>`,
+  `<div class="s-fire">Agents</div>`,
+  `<div class="s-pixel">${pixelWord()}</div>`,
+  `<div class="s-wedding">Agents</div>`,
+  `<div class="s-brand">Agents</div>`,
 ];
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);

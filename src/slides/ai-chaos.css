@@ -20,7 +20,7 @@
 }
 
 :where(.chaos-word > div) {
-  font-size: 400px;
+  font-size: 220px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -53,9 +53,9 @@
 
 .s-meme {
   font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: 480px;
+  font-size: 264px;
   color: #fff;
-  -webkit-text-stroke: 16px #000;
+  -webkit-text-stroke: 10px #000;
   paint-order: stroke fill;
 }
 
@@ -99,7 +99,7 @@
 
 .s-zapfino {
   font-family: Zapfino, "Snell Roundhand", cursive;
-  font-size: 240px;
+  font-size: 132px;
   font-weight: 400;
   line-height: 1.6;
   color: #f5c542;
@@ -108,7 +108,7 @@
 
 .s-typewriter {
   font-family: "American Typewriter", "Courier New", monospace;
-  font-size: 340px;
+  font-size: 187px;
   font-weight: 400;
   color: #2b2b2b;
   background: #f3ecd8;
@@ -119,7 +119,7 @@
 
 .s-terminal {
   font-family: Menlo, Monaco, "Courier New", monospace;
-  font-size: 300px;
+  font-size: 165px;
   color: #39ff14;
   background: #050805;
   border: 6px solid #39ff14;
@@ -152,7 +152,7 @@
 
 .s-outline {
   font-family: "Helvetica Neue", Arial, sans-serif;
-  font-size: 640px;
+  font-size: 352px;
   font-weight: 900;
   color: transparent;
   -webkit-text-stroke: 6px #22d3ee;
@@ -160,7 +160,7 @@
 
 .s-vogue {
   font-family: Didot, "Bodoni 72", "Times New Roman", serif;
-  font-size: 420px;
+  font-size: 231px;
   font-weight: 400;
   color: #000;
   background: #fff;
@@ -175,7 +175,7 @@
 
 .s-chalk {
   font-family: Chalkduster, "Chalkboard SE", fantasy;
-  font-size: 320px;
+  font-size: 176px;
   font-weight: 400;
   color: #f4f4f0;
   background: #2f4f3a;
@@ -186,10 +186,9 @@
 .s-sticky {
   display: grid;
   place-items: center;
-  width: 580px;
-  height: 580px;
+  padding: 70px 80px;
   font-family: "Marker Felt", "Chalkboard SE", cursive;
-  font-size: 300px;
+  font-size: 165px;
   color: #1d3557;
   background: #ffeb5c;
   box-shadow: 10px 24px 36px rgb(0 0 0 / 0.45);
@@ -198,7 +197,7 @@
 
 .s-copper {
   font-family: Copperplate, "Copperplate Gothic Light", serif;
-  font-size: 300px;
+  font-size: 165px;
   color: #d4af37;
   letter-spacing: 0.2em;
   border: 10px double #d4af37;
@@ -237,7 +236,7 @@
 
 .s-medieval {
   font-family: Luminari, Herculanum, fantasy;
-  font-size: 360px;
+  font-size: 198px;
   font-weight: 400;
   color: #7a0c0c;
   background: #e9d8a6;
@@ -249,7 +248,7 @@
 .s-sticker {
   font-family: "Arial Rounded MT Bold", "Helvetica Rounded", sans-serif;
   color: #ff4fa3;
-  -webkit-text-stroke: 44px #fff;
+  -webkit-text-stroke: 26px #fff;
   paint-order: stroke fill;
   filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.5));
   transform: rotate(10deg);
@@ -277,31 +276,40 @@
 .s-bubble {
   font-family: "Chalkboard SE", "Arial Rounded MT Bold", sans-serif;
   color: #62d2ff;
-  -webkit-text-stroke: 12px #0a4d8c;
+  -webkit-text-stroke: 8px #0a4d8c;
   paint-order: stroke fill;
   text-shadow: 0 20px 0 #0a4d8c;
 }
 
 .s-ransom {
   display: flex;
-  gap: 28px;
-  font-size: 360px;
+  gap: 16px;
+  font-size: 198px;
 }
 
-.s-ransom span:nth-child(1) {
+.s-ransom span:nth-child(3n + 1) {
   font-family: Georgia, serif;
   color: #d00;
   background: #fff;
-  padding: 0 40px;
+  padding: 0 24px;
   transform: rotate(-7deg);
 }
 
-.s-ransom span:nth-child(2) {
+.s-ransom span:nth-child(3n + 2) {
   font-family: "Courier New", monospace;
   color: #ffe600;
   background: #111;
-  padding: 0 60px;
-  transform: rotate(5deg) translateY(40px);
+  padding: 0 28px;
+  transform: rotate(5deg) translateY(24px);
+}
+
+.s-ransom span:nth-child(3n) {
+  font-family: Impact, sans-serif;
+  font-weight: 400;
+  color: #fff;
+  background: #1d4ed8;
+  padding: 0 22px;
+  transform: rotate(-3deg) translateY(-12px);
 }
 
 .s-lcd {
@@ -359,23 +367,23 @@
 
 .s-draw text {
   font-family: "Helvetica Neue", Arial, sans-serif;
-  font-size: 380px;
+  font-size: 300px;
   font-weight: 900;
   fill: none;
   stroke: #a1d1a8;
   stroke-width: 6;
-  stroke-dasharray: 1800;
+  stroke-dasharray: 4000;
   animation: s-draw 1.4s ease-out both;
 }
 
 @keyframes s-draw {
-  from { stroke-dashoffset: 1800; }
+  from { stroke-dashoffset: 4000; }
   to { stroke-dashoffset: 0; }
 }
 
 .s-ink {
   font-family: "Bradley Hand", "Segoe Script", cursive;
-  font-size: 360px;
+  font-size: 198px;
   color: #1a3fa8;
   background: repeating-linear-gradient(#fdfdf6 0 68px, #9ec5e8 68px 72px);
   border-left: 8px solid #e88;
@@ -407,7 +415,7 @@
 
 .s-wedding {
   font-family: "Snell Roundhand", "Apple Chancery", cursive;
-  font-size: 440px;
+  font-size: 242px;
   font-weight: 400;
   color: #e48bb0;
   text-shadow: 0 4px 30px rgb(255 255 255 / 0.3);
